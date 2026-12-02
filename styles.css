@@ -300,8 +300,14 @@ progress::-moz-progress-bar { background: var(--white); border-radius: 0; }
 /* Ash artwork on the overview page. */
 .ash-layout { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: start; }
 .ash-logo { display: block; width: 120px; max-width: 100%; height: auto; margin: 0; }
-.ash-details { min-width: 0; overflow-wrap: anywhere; }
+.ash-photo { grid-column: 1 / -1; }
+.ash-photo, .ash-pcb { display: block; width: 100%; height: auto; }
+.ash-specs { list-style: none; padding-left: 0; }
+.ash-specs li::before { content: "- "; }
+.ash-details { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; }
 .ash-details > p:first-child { margin-top: 0; }
+.ash-details > p:last-child, .ash-source { margin-bottom: 0; }
+.ash-section-title { margin-top: 24px; }
 @media (max-width: 400px) {
   .ash-layout { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; }
 }
